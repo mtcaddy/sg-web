@@ -1,0 +1,28 @@
+const express = require('express');
+const router = express.Router();
+
+router.get('/', (req, res) => {
+  res.status(200).json({
+    status: 'healthy',
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
+    environment: process.env.NODE_ENV || 'development',
+  });
+});
+
+router.get('/ready', (req, res) => {
+  // Add checks for database, redis, etc. connections here
+  res.status(200).json({
+    status: 'ready',
+    timestamp: new Date().toISOString(),
+  });
+});
+
+router.get('/live', (req, res) => {
+  res.status(200).json({
+    status: 'live',
+    timestamp: new Date().toISOString(),
+  });
+});
+
+module.exports = router;

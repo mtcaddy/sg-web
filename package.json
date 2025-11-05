@@ -1,0 +1,38 @@
+{
+  "name": "sg-web",
+  "version": "1.0.0",
+  "description": "Secure web application with Docker Swarm deployment",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "audit:all": "npm audit && cd backend && npm audit && cd ../frontend && npm audit",
+    "audit:fix": "npm audit fix && cd backend && npm audit fix && cd ../frontend && npm audit fix",
+    "security:scan": "npm run audit:all && npm run security:check-deps",
+    "security:check-deps": "node scripts/security-check.js",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "swarm:deploy": "docker stack deploy -c docker-stack.yml sg-web",
+    "swarm:remove": "docker stack rm sg-web",
+    "swarm:ps": "docker stack ps sg-web",
+    "swarm:services": "docker stack services sg-web",
+    "test": "cd backend && npm test && cd ../frontend && npm test",
+    "lint": "cd backend && npm run lint && cd ../frontend && npm run lint"
+  },
+  "keywords": [
+    "docker",
+    "swarm",
+    "nodejs",
+    "react",
+    "security"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "snyk": "^1.1293.1"
+  }
+}

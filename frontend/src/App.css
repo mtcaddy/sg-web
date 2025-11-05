@@ -1,0 +1,57 @@
+.App {
+  text-align: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.App-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  color: white;
+}
+
+h1 {
+  font-size: 3em;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.status-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 30px;
+  margin-top: 30px;
+  min-width: 400px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.status-card h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.status-info p {
+  margin: 10px 0;
+  text-align: left;
+}
+
+.error {
+  color: #ff6b6b;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .status-card {
+    min-width: 90%;
+  }
+
+  h1 {
+    font-size: 2em;
+  }
+}
